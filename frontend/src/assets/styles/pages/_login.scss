@@ -1,0 +1,118 @@
+// ログインページスタイル
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  @include flex-center;
+  padding: $spacing-4;
+  
+  &__container {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  &__card {
+    @include card;
+    padding: $spacing-8;
+    text-align: center;
+    
+    @include mobile {
+      padding: $spacing-6;
+    }
+  }
+  
+  &__logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto $spacing-6;
+    background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+    border-radius: $border-radius-xl;
+    @include flex-center;
+    color: $white;
+    font-size: $font-size-2xl;
+    font-weight: 700;
+  }
+  
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $gray-900;
+    margin: 0 0 $spacing-2;
+  }
+  
+  &__subtitle {
+    font-size: $font-size-base;
+    color: $gray-600;
+    margin: 0 0 $spacing-8;
+  }
+  
+  &__form {
+    text-align: left;
+  }
+  
+  &__submit {
+    width: 100%;
+    margin-top: $spacing-6;
+  }
+  
+  &__divider {
+    position: relative;
+    margin: $spacing-6 0;
+    text-align: center;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: $gray-300;
+    }
+    
+    span {
+      background-color: $white;
+      padding: 0 $spacing-4;
+      color: $gray-500;
+      font-size: $font-size-sm;
+    }
+  }
+  
+  &__switch {
+    text-align: center;
+    margin-top: $spacing-6;
+    font-size: $font-size-sm;
+    color: $gray-600;
+    
+    a {
+      color: $primary-color;
+      font-weight: 500;
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  
+  &__error {
+    background-color: rgba($error-color, 0.1);
+    border: 1px solid rgba($error-color, 0.3);
+    border-radius: $border-radius-md;
+    padding: $spacing-3;
+    margin-bottom: $spacing-4;
+    color: $error-color;
+    font-size: $font-size-sm;
+    text-align: center;
+  }
+  
+  &__success {
+    background-color: rgba($success-color, 0.1);
+    border: 1px solid rgba($success-color, 0.3);
+    border-radius: $border-radius-md;
+    padding: $spacing-3;
+    margin-bottom: $spacing-4;
+    color: $success-color;
+    font-size: $font-size-sm;
+    text-align: center;
+  }
+}

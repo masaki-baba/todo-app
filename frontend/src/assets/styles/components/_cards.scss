@@ -1,0 +1,302 @@
+// カードコンポーネントスタイル
+.card {
+  @include card;
+  @include card-padding;
+  
+  &__header {
+    margin-bottom: $spacing-4;
+    padding-bottom: $spacing-4;
+    border-bottom: 1px solid $gray-200;
+    
+    &:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+  }
+  
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $gray-900;
+    margin: 0;
+  }
+  
+  &__subtitle {
+    font-size: $font-size-sm;
+    color: $gray-600;
+    margin: $spacing-1 0 0;
+  }
+  
+  &__body {
+    &:not(:last-child) {
+      margin-bottom: $spacing-4;
+    }
+  }
+  
+  &__footer {
+    margin-top: $spacing-4;
+    padding-top: $spacing-4;
+    border-top: 1px solid $gray-200;
+    @include flex-between;
+    align-items: center;
+    
+    &:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+  }
+  
+  // カードバリエーション
+  &--compact {
+    padding: $spacing-4;
+    
+    @include mobile {
+      padding: $spacing-3;
+    }
+  }
+  
+  &--spacious {
+    padding: $spacing-8;
+    
+    @include mobile {
+      padding: $spacing-6;
+    }
+  }
+  
+  &--borderless {
+    border: none;
+    box-shadow: none;
+  }
+  
+  &--elevated {
+    box-shadow: $shadow-lg;
+    
+    &:hover {
+      box-shadow: $shadow-xl;
+      transform: translateY(-2px);
+    }
+  }
+  
+  &--interactive {
+    cursor: pointer;
+    transition: all $transition-base;
+    
+    &:hover {
+      box-shadow: $shadow-md;
+      transform: translateY(-1px);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// タスクカード
+.task-card {
+  @include card;
+  padding: $spacing-4;
+  margin-bottom: $spacing-3;
+  transition: all $transition-base;
+  
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+  
+  &__header {
+    @include flex-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-3;
+  }
+  
+  &__checkbox {
+    margin-right: $spacing-3;
+    margin-top: $spacing-1;
+  }
+  
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  &__title {
+    font-size: $font-size-base;
+    font-weight: 500;
+    color: $gray-900;
+    margin: 0 0 $spacing-1;
+    @include text-clamp(2);
+    
+    &--completed {
+      text-decoration: line-through;
+      color: $gray-500;
+    }
+  }
+  
+  &__description {
+    font-size: $font-size-sm;
+    color: $gray-600;
+    margin: 0 0 $spacing-2;
+    @include text-clamp(3);
+    
+    &--completed {
+      color: $gray-400;
+    }
+  }
+  
+  &__meta {
+    @include flex-start;
+    gap: $spacing-4;
+    font-size: $font-size-xs;
+    color: $gray-500;
+  }
+  
+  &__due-date {
+    @include flex-start;
+    gap: $spacing-1;
+    
+    &--overdue {
+      color: $error-color;
+    }
+    
+    &--today {
+      color: $warning-color;
+    }
+    
+    &--upcoming {
+      color: $info-color;
+    }
+  }
+  
+  &__actions {
+    @include flex-start;
+    gap: $spacing-2;
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+  
+  &:hover &__actions {
+    opacity: 1;
+  }
+  
+  &__action-btn {
+    @include button-base;
+    padding: $spacing-1;
+    background-color: transparent;
+    color: $gray-400;
+    border-radius: $border-radius-sm;
+    
+    &:hover {
+      background-color: $gray-100;
+      color: $gray-600;
+    }
+    
+    .icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  
+  // 子タスク表示
+  &__children {
+    margin-top: $spacing-3;
+    padding-left: $spacing-6;
+    border-left: 2px solid $gray-200;
+  }
+  
+  &--child {
+    margin-bottom: $spacing-2;
+    padding: $spacing-3;
+    background-color: $gray-50;
+    border-left: 3px solid $primary-color;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  // 完了状態
+  &--completed {
+    background-color: $gray-50;
+    border-color: $gray-300;
+    
+    .task-card__title,
+    .task-card__description {
+      opacity: 0.7;
+    }
+  }
+  
+  // ドラッグ状態
+  &--dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+    box-shadow: $shadow-xl;
+  }
+  
+  &--drop-target {
+    border: 2px dashed $primary-color;
+    background-color: rgba($primary-color, 0.05);
+  }
+}
+
+// 統計カード
+.stats-card {
+  @include card;
+  padding: $spacing-6;
+  text-align: center;
+  
+  &__icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto $spacing-4;
+    border-radius: $border-radius-full;
+    @include flex-center;
+    
+    &--primary {
+      background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+      color: $white;
+    }
+    
+    &--success {
+      background-color: rgba($success-color, 0.1);
+      color: $success-color;
+    }
+    
+    &--warning {
+      background-color: rgba($warning-color, 0.1);
+      color: $warning-color;
+    }
+    
+    &--info {
+      background-color: rgba($info-color, 0.1);
+      color: $info-color;
+    }
+  }
+  
+  &__value {
+    font-size: $font-size-3xl;
+    font-weight: 700;
+    color: $gray-900;
+    margin: 0 0 $spacing-1;
+  }
+  
+  &__label {
+    font-size: $font-size-sm;
+    color: $gray-600;
+    margin: 0;
+  }
+  
+  &__change {
+    font-size: $font-size-xs;
+    margin-top: $spacing-2;
+    
+    &--positive {
+      color: $success-color;
+    }
+    
+    &--negative {
+      color: $error-color;
+    }
+  }
+}

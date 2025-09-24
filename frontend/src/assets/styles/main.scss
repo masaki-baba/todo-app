@@ -1,0 +1,19 @@
+// メインスタイルファイル
+@import 'variables';
+@import 'mixins';
+@import 'reset';
+
+// ベーススタイル
+@import 'base/typography';
+@import 'base/layout';
+
+// コンポーネントスタイル
+@import 'components/buttons';
+@import 'components/inputs';
+@import 'components/modals';
+@import 'components/cards';
+
+// ページスタイル
+@import 'pages/login';
+@import 'pages/task-list';
+@import 'pages/settings';

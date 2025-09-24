@@ -1,0 +1,234 @@
+// インプットコンポーネントスタイル
+.input {
+  @include input-base;
+  
+  &--error {
+    border-color: $error-color;
+    
+    &:focus {
+      border-color: $error-color;
+      box-shadow: 0 0 0 3px rgba($error-color, 0.1);
+    }
+  }
+  
+  &--success {
+    border-color: $success-color;
+    
+    &:focus {
+      border-color: $success-color;
+      box-shadow: 0 0 0 3px rgba($success-color, 0.1);
+    }
+  }
+  
+  &--sm {
+    padding: $spacing-2 $spacing-3;
+    font-size: $font-size-sm;
+  }
+  
+  &--lg {
+    padding: $spacing-4 $spacing-5;
+    font-size: $font-size-lg;
+  }
+}
+
+// テキストエリア
+.textarea {
+  @include input-base;
+  min-height: 100px;
+  resize: vertical;
+}
+
+// セレクトボックス
+.select {
+  @include input-base;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right $spacing-3 center;
+  background-repeat: no-repeat;
+  background-size: 16px 12px;
+  padding-right: $spacing-10;
+  appearance: none;
+}
+
+// チェックボックス
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  
+  input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    
+    &:checked + .checkbox__mark {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      
+      &::after {
+        opacity: 1;
+        transform: rotate(45deg) scale(1);
+      }
+    }
+    
+    &:focus + .checkbox__mark {
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+  
+  &__mark {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 2px solid $gray-300;
+    border-radius: $border-radius-sm;
+    background-color: $white;
+    transition: all $transition-base;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 6px;
+      height: 10px;
+      border: solid $white;
+      border-width: 0 2px 2px 0;
+      opacity: 0;
+      transform: rotate(45deg) scale(0.8);
+      transition: all $transition-fast;
+    }
+  }
+  
+  &__label {
+    margin-left: $spacing-2;
+    font-size: $font-size-sm;
+    color: $gray-700;
+    cursor: pointer;
+  }
+}
+
+// ラジオボタン
+.radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  
+  input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    
+    &:checked + .radio__mark {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      
+      &::after {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    &:focus + .radio__mark {
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+  
+  &__mark {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 2px solid $gray-300;
+    border-radius: $border-radius-full;
+    background-color: $white;
+    transition: all $transition-base;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 8px;
+      height: 8px;
+      border-radius: $border-radius-full;
+      background-color: $white;
+      opacity: 0;
+      transition: all $transition-fast;
+    }
+  }
+  
+  &__label {
+    margin-left: $spacing-2;
+    font-size: $font-size-sm;
+    color: $gray-700;
+    cursor: pointer;
+  }
+}
+
+// フォームグループ
+.form-group {
+  margin-bottom: $spacing-4;
+  
+  &__label {
+    display: block;
+    margin-bottom: $spacing-2;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $gray-700;
+  }
+  
+  &__help {
+    margin-top: $spacing-1;
+    font-size: $font-size-xs;
+    color: $gray-500;
+  }
+  
+  &__error {
+    margin-top: $spacing-1;
+    font-size: $font-size-xs;
+    color: $error-color;
+  }
+}
+
+// 検索入力
+.search-input {
+  position: relative;
+  
+  .input {
+    padding-left: $spacing-10;
+  }
+  
+  &__icon {
+    position: absolute;
+    left: $spacing-3;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: $gray-400;
+    pointer-events: none;
+  }
+  
+  &__clear {
+    position: absolute;
+    right: $spacing-3;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: $gray-400;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity $transition-fast;
+    
+    &--visible {
+      opacity: 1;
+    }
+    
+    &:hover {
+      color: $gray-600;
+    }
+  }
+}
