@@ -80,42 +80,61 @@ git clone <repository-url>
 cd toDoApp
 ```
 
-### 2. バックエンドの起動
+### 2. クイックスタート（推奨）
 
 ```bash
-# バックエンドディレクトリに移動
-cd backend
+# 自動セットアップスクリプトを実行
+./scripts/setup.sh
 
-# 依存関係のインストール（初回のみ）
-go mod tidy
+# 開発サーバーを起動（フロントエンド + バックエンド同時起動）
+make dev
+# または
+npm run dev
+```
 
-# 環境変数の設定（必要に応じて .env ファイルを編集）
+### 3. 手動セットアップ
+
+```bash
+# 依存関係の一括インストール
+npm run install
+# または
+make install
+
+# 環境変数ファイルをコピー
 cp .env.example .env
 
-# サーバーの起動
-go run main.go
+# 開発サーバーを起動
+make dev
+# または
+npm run dev
 ```
 
-バックエンドサーバーが `http://localhost:8080` で起動します。
-
-### 3. フロントエンドの起動
+### 4. 個別起動
 
 ```bash
-# フロントエンドディレクトリに移動（新しいターミナル）
-cd frontend
+# バックエンドのみ起動
+make dev-backend
 
-# 依存関係のインストール（初回のみ）
-yarn install
-
-# 開発サーバーの起動
-yarn dev
+# フロントエンドのみ起動  
+make dev-frontend
 ```
 
-フロントエンドサーバーが `http://localhost:5173` で起動します。
+サーバーが起動すると以下のURLでアクセス可能です：
+- **フロントエンド**: `http://localhost:5173`
+- **バックエンド API**: `http://localhost:8080`
 
-### 4. アプリケーションへのアクセス
+## 📋 利用可能なコマンド
 
-ブラウザで `http://localhost:5173` にアクセスしてください。
+| コマンド | 説明 |
+|---------|------|
+| `make dev` または `npm run dev` | フロントエンド + バックエンドを同時起動 |
+| `make install` または `npm run install` | 依存関係の一括インストール |
+| `make build` | プロダクションビルド |
+| `make clean` | ビルドファイルとキャッシュの削除 |
+| `make setup` | 初回セットアップ（install + dev） |
+| `make dev-frontend` | フロントエンドのみ起動 |
+| `make dev-backend` | バックエンドのみ起動 |
+| `./scripts/setup.sh` | 自動セットアップスクリプト |
 
 ## 🔧 環境設定
 

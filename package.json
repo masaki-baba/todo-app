@@ -1,0 +1,35 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "description": "Vue.js + Go フルスタック ToDoアプリケーション",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd frontend && yarn dev",
+    "dev:backend": "cd backend && go run main.go",
+    "build": "cd frontend && yarn build",
+    "build:backend": "cd backend && go build -o todoapp main.go",
+    "install": "npm run install:frontend && npm run install:backend",
+    "install:frontend": "cd frontend && yarn install",
+    "install:backend": "cd backend && go mod tidy",
+    "start": "npm run dev",
+    "test": "npm run test:frontend",
+    "test:frontend": "cd frontend && yarn test",
+    "clean": "rm -rf frontend/dist frontend/node_modules backend/todoapp backend/todo.db",
+    "setup": "npm run install && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "vue",
+    "go",
+    "todo",
+    "fullstack",
+    "jwt",
+    "pinia",
+    "gin",
+    "gorm"
+  ],
+  "author": "masaki-baba",
+  "license": "MIT"
+}
